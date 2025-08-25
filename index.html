@@ -1,0 +1,347 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logical Laundry Schedule + Levothyroxine Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Voice synthesis function
+        const speakText = (text) => {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        };
+
+        // Main App Component
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('schedule');
+            
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <h1 className="text-3xl font-bold text-center mb-8">Logical Laundry Schedule + Budget Era With Levothyroxine</h1>
+                    
+                    {/* Navigation Tabs */}
+                    <div className="flex justify-center mb-6">
+                        <button 
+                            onClick={() => setActiveTab('schedule')} 
+                            className={`px-4 py-2 rounded-md ${activeTab === 'schedule' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
+                        >
+                            Laundry Schedule
+                        </button>
+                        <button 
+                            onClick={() => setActiveTab('calendar')} 
+                            className={`px-4 py-2 rounded-md ml-2 ${activeTab === 'calendar' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
+                        >
+                            Calendar View
+                        </button>
+                        <button 
+                            onClick={() => setActiveTab('summary')} 
+                            className={`px-4 py-2 rounded-md ml-2 ${activeTab === 'summary' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
+                        >
+                            Summary
+                        </button>
+                    </div>
+                    
+                    {/* Content based on active tab */}
+                    {activeTab === 'schedule' && <Schedule />}
+                    {activeTab === 'calendar' && <CalendarView />}
+                    {activeTab === 'summary' && <Summary />}
+                </div>
+            );
+        };
+
+        // Schedule Component
+        const Schedule = () => {
+            return (
+                <div>
+                    <h2 className="text-xl font-semibold mb-4">Weekly Laundry Schedule</h2>
+                    
+                    {/* First Week Table */}
+                    <div className="mb-8">
+                        <h3 className="text-lg font-medium mb-2">Week 1</h3>
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="bg-gray-200">
+                                    <th className="border p-2 text-left">Day</th>
+                                    <th className="border p-2 text-left">Laundry Basket Status</th>
+                                    <th className="border p-2 text-left">Closet Status</th>
+                                    <th className="border p-2 text-left">Items Inside Closet</th>
+                                    <th className="border p-2 text-left">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td className="border p-2">Wednesday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-yellow-600"></i> Outside closet</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All green flag items</td>
+                                    <td className="border p-2">Dirty clothes remain outside</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Thursday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-yellow-600"></i> Outside closet</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All green flag items</td>
+                                    <td className="border p-2">Dirty clothes remain outside</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Friday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-yellow-600"></i> Outside closet</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All green flag items</td>
+                                    <td className="border p-2">Dirty clothes remain outside</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Saturday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-yellow-600"></i> Outside closet</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All green flag items</td>
+                                    <td className="border p-2">Dirty clothes remain outside - will bring home next week</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    {/* Second Week Table */}
+                    <div className="mb-8">
+                        <h3 className="text-lg font-medium mb-2">Week 2</h3>
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="bg-gray-200">
+                                    <th className="border p-2 text-left">Day</th>
+                                    <th className="border p-2 text-left">Laundry Basket Status</th>
+                                    <th className="border p-2 text-left">Closet Status</th>
+                                    <th className="border p-2 text-left">Items Inside Closet</th>
+                                    <th className="border p-2 text-left">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td className="border p-2">Wednesday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-green-600"></i> Empty</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All clean items</td>
+                                    <td className="border p-2">Bring all dirty clothes from previous week</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Thursday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-green-600"></i> Empty</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All clean items</td>
+                                    <td className="border p-2">Start washing process</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Friday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-green-600"></i> Empty</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All clean items</td>
+                                    <td className="border p-2">Continue washing/drying</td>
+                                </tr>
+                                <tr>
+                                    <td className="border p-2">Saturday</td>
+                                    <td className="border p-2"><i className="fas fa-shopping-basket text-green-600"></i> Empty</td>
+                                    <td className="border p-2"><i className="fas fa-lock text-green-600"></i> Locked</td>
+                                    <td className="border p-2">All clean items</td>
+                                    <td className="border p-2">Finish washing, start folding</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    {/* Commandments Section */}
+                    <div className="mb-8">
+                        <h3 className="text-lg font-medium mb-4">10 Commandments of Laundry</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
+                                <button 
+                                    key={num} 
+                                    onClick={() => speakText(`Commandment ${num}: Keep your laundry organized and your closet secure.`)}
+                                    className="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-md flex items-center"
+                                >
+                                    <span className="mr-2">{num}</span>
+                                    <span>Keep your laundry organized and your closet secure.</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    {/* Levothyroxine Reminder */}
+                    <div className="bg-red-100 border-l-4 border-red-500 p-4 mb-8">
+                        <p className="font-medium">Levothyroxine Reminder:</p>
+                        <p>On Day 31, remember to take 1 pill per day.</p>
+                    </div>
+                </div>
+            );
+        };
+
+        // Calendar View Component
+        const CalendarView = () => {
+            // Generate calendar data
+            const generateCalendar = () => {
+                const days = [];
+                for (let i = 1; i <= 31; i++) {
+                    let status = "";
+                    let color = "bg-gray-200";
+                    
+                    if (i <= 7) {
+                        status = "Dirty clothes outside";
+                        color = "bg-yellow-100";
+                    } else if (i <= 14) {
+                        status = "Bringing home dirty clothes";
+                        color = "bg-green-100";
+                    } else if (i <= 21) {
+                        status = "Washing in progress";
+                        color = "bg-blue-100";
+                    } else if (i <= 28) {
+                        status = "Drying and folding";
+                        color = "bg-purple-100";
+                    } else {
+                        status = "Organizing and storing";
+                        color = "bg-indigo-100";
+                    }
+                    
+                    days.push({ day: i, status, color });
+                }
+                return days;
+            };
+            
+            const calendarDays = generateCalendar();
+            
+            // Group by week
+            const weeks = [
+                calendarDays.slice(0, 7),
+                calendarDays.slice(7, 14),
+                calendarDays.slice(14, 21),
+                calendarDays.slice(21, 28),
+                calendarDays.slice(28, 31)
+            ];
+            
+            return (
+                <div>
+                    <h2 className="text-xl font-semibold mb-4">Monthly Calendar View</h2>
+                    
+                    <div className="overflow-x-auto">
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="bg-gray-200">
+                                    <th className="border p-2 text-center">Sunday</th>
+                                    <th className="border p-2 text-center">Monday</th>
+                                    <th className="border p-2 text-center">Tuesday</th>
+                                    <th className="border p-2 text-center">Wednesday</th>
+                                    <th className="border p-2 text-center">Thursday</th>
+                                    <th className="border p-2 text-center">Friday</th>
+                                    <th className="border p-2 text-center">Saturday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {weeks.map((week, weekIndex) => (
+                                    <tr key={weekIndex}>
+                                        {week.map(day => (
+                                            <td key={day.day} className={`border p-2 text-center ${day.color}`}>
+                                                <div>{day.day}</div>
+                                                <div className="text-xs mt-1">{day.status}</div>
+                                            </td>
+                                        ))}
+                                        {week.length < 7 && Array(7 - week.length).fill().map((_, i) => (
+                                            <td key={`empty-${weekIndex}-${i}`} className="border p-2"></td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div className="mt-6">
+                        <h3 className="text-lg font-medium mb-2">Legend:</h3>
+                        <div className="flex flex-wrap gap-4">
+                            <div className="flex items-center">
+                                <div className="w-4 h-4 bg-yellow-100 mr-2"></div>
+                                <span>Dirty clothes outside</span>
+                            </div>
+                            <div className="flex items-center">
+                                <div className="w-4 h-4 bg-green-100 mr-2"></div>
+                                <span>Bringing home dirty clothes</span>
+                            </div>
+                            <div className="flex items-center">
+                                <div className="w-4 h-4 bg-blue-100 mr-2"></div>
+                                <span>Washing in progress</span>
+                            </div>
+                            <div className="flex items-center">
+                                <div className="w-4 h-4 bg-purple-100 mr-2"></div>
+                                <span>Drying and folding</span>
+                            </div>
+                            <div className="flex items-center">
+                                <div className="w-4 h-4 bg-indigo-100 mr-2"></div>
+                                <span>Organizing and storing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Summary Component
+        const Summary = () => {
+            return (
+                <div>
+                    <h2 className="text-xl font-semibold mb-4">Laundry & Medication Summary</h2>
+                    
+                    <div className="bg-white p-6 rounded-lg shadow-md mb-6">
+                        <h3 className="text-lg font-medium mb-4">Weekly Laundry Routine Summary</h3>
+                        
+                        <div className="space-y-4">
+                            <div>
+                                <h4 className="font-medium">Week 1:</h4>
+                                <p>- Leave laundry basket outside closet with all dirty clothes</p>
+                                <p>- Keep closet locked with only green flag items inside</p>
+                                <p>- On Saturday, prepare to bring home dirty clothes for next week</p>
+                            </div>
+                            
+                            <div>
+                                <h4 className="font-medium">Week 2:</h4>
+                                <p>- Bring all dirty clothes home and start washing process</p>
+                                <p>- Continue washing, drying, and folding throughout the week</p>
+                                <p>- By end of week, all clothes should be clean and organized</p>
+                            </div>
+                            
+                            <div>
+                                <h4 className="font-medium">Medication Reminder:</h4>
+                                <p>- Take levothyroxine once daily, preferably at the same time each day</p>
+                                <p>- On Day 31, ensure you have taken your pill for that day</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button 
+                        onClick={() => speakText("Laundry and medication summary complete. Remember to keep your laundry organized and take your medication regularly.")}
+                        className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-md"
+                    >
+                        Read Summary Aloud
+                    </button>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
